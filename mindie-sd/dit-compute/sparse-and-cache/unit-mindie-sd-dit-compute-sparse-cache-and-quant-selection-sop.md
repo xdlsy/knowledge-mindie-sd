@@ -28,6 +28,7 @@ triggers:
     - DiTCache
     - AttentionCache
     - W8A8_MXFP8
+    - mindiesd.mm.quant-benchmark
     - W8A8_DYNAMIC
     - combination-search
     - lora-adapter-cost
@@ -40,8 +41,11 @@ provenance:
     - Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/sparse.md
     - Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/quantization.md
     - Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/cache.md
+    - ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:capabilities/entries/quantization/mm-evaluation.json
+    - ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:capabilities/README.md
+    - ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:benchmarks/scripts/operator_evidence.py
   supersedes: []
-revision: 1
+revision: 2
 ---
 ## Standard Operating Procedure
 
@@ -56,6 +60,8 @@ revision: 1
    - **Warmup & Tail Dense Steps**: Set `start_step` (initial dense warmup steps) and `end_step` (number of **final steps kept dense**; never set `end_step == num_inference_steps`). Sweep sparsity vs quality non-linearly rather than extrapolating linearly from density.
 
 3. **Select and Verify Linear & Attention Quantization**:
+   - For the MiniMax-H3 DiT pilot, find `mindiesd.mm.quant-benchmark` in the frozen MindIE-SD source catalog. Record the deployed model, vLLM-Omni and MindIE-SD revisions, software stack, target layer, actual M/K/N and physical layout. This recipe lists Ascend 950PR and 950DT. When facts are missing, collect them before choosing an implementation.
+   - Run `mindie_bench.py evidence` on the BF16 and MXFP8 raw xpu-perf records, then replay with `--verify`. Read each shape's requested and executed path, paired sample count, both median latencies in microseconds, scope and evidence kind. A fallback, timeout or missing pair leaves the speedup empty. Synthetic fixtures establish CLI behavior. Estimate an operator benefit only from matched device measurements with an independent numerical comparison. A model deployment decision also requires rank and layer engagement, complete request timings and output quality.
    - **Linear Tiers**: Choose `W8A8_MXFP8` (microscaling E4M3 + E8M0, near-lossless on SwiGLU/MoE DiTs and eligible for Catlass `mm_swiglu_mxquant` fusion) or `W8A8_DYNAMIC` (per-token dynamic INT8 via `DynamicQuantV2 -> QuantBatchMatmulV3`). On Ascend 950 (A5), evaluate `W4A4_MXFP4_FOUROVERSIX_DYNAMIC` (`quant_four_over_six_a5`).
    - **FA Quantization**: Pair sparse attention with `EagleQBSA` (`precision="mix"`, Q/K INT8 + V per-channel FP8) or dense FA with `FP8RotateQuantFA` (`RotateAttention`) / `MXAttention` (`mxfp4`) where supported by the target SoC.
 
