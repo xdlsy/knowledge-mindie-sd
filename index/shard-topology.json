@@ -96,8 +96,8 @@
   "federation": {
     "corpus": {
       "automatic": false,
-      "bytes": 120348,
-      "estimated_tokens": 21561,
+      "bytes": 120535,
+      "estimated_tokens": 21603,
       "kind": "federation",
       "path": ".",
       "unit_ids": [
@@ -131,8 +131,8 @@
     "domains": [
       {
         "automatic": false,
-        "bytes": 120348,
-        "estimated_tokens": 21561,
+        "bytes": 120535,
+        "estimated_tokens": 21603,
         "exceeds": [],
         "kind": "federation",
         "path": "mindie-sd",
@@ -167,7 +167,7 @@
       }
     ]
   },
-  "index_build_elapsed_ms": 7.5966250005876645,
+  "index_build_elapsed_ms": 8.037999999942258,
   "leaves": [
     {
       "automatic": false,
@@ -186,8 +186,8 @@
     },
     {
       "automatic": false,
-      "bytes": 21598,
-      "estimated_tokens": 3835,
+      "bytes": 21785,
+      "estimated_tokens": 3877,
       "exceeds": [],
       "kind": "leaf",
       "path": "mindie-sd/dit-compute/sparse-and-cache",
@@ -321,8 +321,8 @@
     },
     {
       "automatic": false,
-      "bytes": 21598,
-      "estimated_tokens": 3835,
+      "bytes": 21785,
+      "estimated_tokens": 3877,
       "exceeds": [],
       "kind": "subtree",
       "path": "mindie-sd/dit-compute",
@@ -519,11 +519,11 @@
       "tier": "L1"
     },
     "unit-mindie-sd-dit-compute-sparse-cache-and-quant-selection-sop": {
-      "bytes": 6942,
+      "bytes": 7129,
       "category": "sop",
-      "content_sha256": "585c4af5bd93372eab684bb4913cf5a1490747ba4a0ed2cceb8b7e3737684bac",
+      "content_sha256": "c9aa9e5a762eb43ec3ec96059732d41070084b1508e3f01d932be82aa6556542",
       "domain_path": "mindie-sd/dit-compute/sparse-and-cache",
-      "estimated_tokens": 1269,
+      "estimated_tokens": 1311,
       "evidence_strength": "reproduced_empirical",
       "inherits_from": [
         "unit-mindie-sd-dit-acceleration-sparse-cache-and-quantization-axioms"

@@ -1,5 +1,5 @@
 {
-  "build_elapsed_ms": 7.5966250005876645,
+  "build_elapsed_ms": 8.037999999942258,
   "closure": {
     "unit-mindie-sd-3d-causal-vae-wanvae-hunyuan-taehv-temporal-tiling-sop": [
       "unit-mindie-sd-dit-acceleration-sparse-cache-and-quantization-axioms",
@@ -94,7 +94,7 @@
       "unit-mindie-sd-rainfusion-rf-v2-rf-v3-layout-and-block-mask-sop"
     ]
   },
-  "generation": "73059dc1076576c68a2db7adfb1f0c614621215aa9a54fb025be7d1f6c27aabf",
+  "generation": "bd0cb5750683ef1fd3329f03ce36e598391b455b2bab32b631e8b57cfccb13f7",
   "id_path": {
     "unit-mindie-sd-3d-causal-vae-wanvae-hunyuan-taehv-temporal-tiling-sop": "mindie-sd/vae-and-offload/sliced-decode/unit-mindie-sd-3d-causal-vae-wanvae-hunyuan-taehv-temporal-tiling-sop.md",
     "unit-mindie-sd-ada-bsa-and-eagleqbsa-dynamic-sparse-attention-sop": "mindie-sd/dit-compute/sparse-and-cache/unit-mindie-sd-ada-bsa-and-eagleqbsa-dynamic-sparse-attention-sop.md",
@@ -517,19 +517,19 @@
           "Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/sparse.md",
           "Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/quantization.md",
           "Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:docs/zh/features/cache.md",
-          "ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:capabilities/entries/quantization/mm-evaluation.json",
-          "ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:capabilities/README.md",
-          "ZhuanJi_/MindIE-SD@65d6f2e984b634114b192b1513e0bf7f6970701f:benchmarks/scripts/operator_evidence.py"
+          "ZhuanJi_/MindIE-SD@b9bc0633aa040ff69becaad2eb47cad66bf6672e:benchmarks/common/schemas/v1/mm-request.schema.json",
+          "ZhuanJi_/MindIE-SD@b9bc0633aa040ff69becaad2eb47cad66bf6672e:benchmarks/example/mm_evidence/README.md",
+          "ZhuanJi_/MindIE-SD@b9bc0633aa040ff69becaad2eb47cad66bf6672e:benchmarks/scripts/operator_evidence.py"
         ],
         "source_digest": "76dd44bd584d0e0b20c537f7df547ed5f3d8bc17c5ee5a7919e9726f3497a2e6",
         "source_locator": "Ascend/MindIE-SD@9fe772dfb90696e21b5e5d4e92ca07dffab84cf4:.agents/skills/dit-perf-opt/SKILL.md",
         "source_type": "architecture_and_runtime_guide",
         "supersedes": []
       },
-      "revision": 2,
+      "revision": 3,
       "tier": "L2",
       "title": "MindIE-SD DiT compute bottleneck optimization, sparse/quant/cache tier selection, and combination search SOP",
-      "token_estimate": 1269,
+      "token_estimate": 1311,
       "triggers": {
         "error_signatures": [
           "staying dense",
